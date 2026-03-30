@@ -93,7 +93,6 @@ namespace containers {
             array_[i].~T();
         }
         size_ = 0;
-        capacity_ = 2;
     }
 
     template<class T, class Alloc>
