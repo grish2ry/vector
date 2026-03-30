@@ -12,7 +12,7 @@
 namespace containers {
     template<class T, class Alloc>
     my_vector<T, Alloc>::my_vector(){
-        capacity_= 2;
+        capacity_= 0;
         size_= 0;
         array_ = reinterpret_cast<T*>(std::malloc(sizeof(T) * capacity_));
     }
@@ -181,7 +181,7 @@ namespace containers {
                 return *this;
             }
 
-            void reserve(::size_t n){
+            void reserve(std::size_t n){
                 if(n > capacity_){
                     char* newVec = new char[(n + 7) / 8];
                     for(size_t i = 0; i < (size_  + 7)/ 8; i ++){
