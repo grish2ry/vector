@@ -19,8 +19,9 @@ namespace containers {
 
     template<class T, class Alloc>
     my_vector<T, Alloc>::my_vector(std::size_t n){
-
-        capacity_= n;
+        int pow = 1;
+        while(n >  pow) pow <<=1;
+        capacity_= pow;
         size_= n;
         //array = allocator.allocate(n)
         array_ = reinterpret_cast<T*>(std::malloc(sizeof(T) * capacity_));
@@ -58,6 +59,9 @@ namespace containers {
     template<class T, class Alloc>
     void my_vector<T, Alloc>::reserve(std::size_t n){
         if(n > capacity_){
+            int pow = 1;
+            while(n >  pow) pow <<=1;
+            n = pow;
             T* newVec = reinterpret_cast<T*>(std::malloc(sizeof(T) * n));
             for (std::size_t i = 0; i < size_; i++) {
                 new (newVec + i) T(std::move(array_[i]));
