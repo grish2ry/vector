@@ -25,6 +25,11 @@ namespace containers {
         size_= n;
         //array = allocator.allocate(n)
         array_ = reinterpret_cast<T*>(std::malloc(sizeof(T) * capacity_));
+        if constexpr (std::is_default_constructible_v<T>) {
+            for(std::size_t i = 0; i < size_; i++){
+                new (array_ + i) T();
+            }
+        }
     }
 
     template<class T, class Alloc>
