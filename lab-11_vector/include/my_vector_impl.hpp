@@ -20,7 +20,7 @@ namespace containers {
     template<class T, class Alloc>
     my_vector<T, Alloc>::my_vector(std::size_t n){
 
-        capacity_= n > 0 ? n : 1;
+        capacity_= n;
         size_= n;
         //array = allocator.allocate(n)
         array_ = reinterpret_cast<T*>(std::malloc(sizeof(T) * capacity_));
