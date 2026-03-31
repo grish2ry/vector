@@ -21,6 +21,7 @@ namespace containers {
     template<class T, class Alloc>
     my_vector<T, Alloc>::my_vector(std::size_t n){
         std::size_t pow = 1;
+
         while(n >  pow) pow <<=1;
         capacity_= pow;
         size_= n;
@@ -29,13 +30,15 @@ namespace containers {
         if (!array_) throw std::bad_alloc();
 
         if constexpr (std::is_default_constructible_v<T>) {
+            std::size_t constructed = 0;
             try{
                 for(std::size_t i = 0; i < size_; i++){
                     new (array_ + i) T();
+                    constructed++;
                 }
             }
             catch(...){
-                for(std::size_t i = 0; i < size_; i++){
+                for(std::size_t i = 0; i < constructed; i++){
                     array_[i].~T();
                 }
                 std::free(array_);
@@ -46,7 +49,7 @@ namespace containers {
 
     template<class T, class Alloc>
     my_vector<T, Alloc>::my_vector(const my_vector<T, Alloc> &other){
-        int constructed = 0;
+        std::size_t constructed = 0;
         capacity_= other.capacity_;
         size_= other.size_;
         array_ = reinterpret_cast<T*>(std::malloc(sizeof(T) * capacity_));
@@ -88,7 +91,7 @@ namespace containers {
     template<class T, class Alloc>
     void my_vector<T, Alloc>::reserve(std::size_t n){
         if(n > capacity_){
-            int constructed = 0;
+            std::size_t constructed = 0;
             std::size_t pow = 1;
             while(n >  pow) pow <<=1;
             n = pow;
@@ -160,7 +163,7 @@ namespace containers {
     template<class T, class Alloc>
     void my_vector<T, Alloc>::resize(std::size_t n){
         if(n > size_){
-            int constructed = 0;
+            std::size_t constructed = 0;
             reserve(n);
             if constexpr (std::is_default_constructible_v<T>) {
                 try{
