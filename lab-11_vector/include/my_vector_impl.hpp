@@ -71,6 +71,27 @@ namespace containers {
     }
 
     template<class T, class Alloc>
+    my_vector<T, Alloc>::my_vector(my_vector<T, Alloc> &&other) noexcept{
+        array_ = other.array_;
+        size_ = other.size_;
+        capacity_ = other.capacity_;
+        other.array_ = nullptr;
+        other.size_ = 0;
+        other.capacity_ = 0;
+    }
+
+    template<class T, class Alloc>
+    my_vector<T, Alloc>& my_vector<T, Alloc>::operator=(my_vector<T, Alloc> &&other) noexcept{
+        if(this == &other){
+            return *this;
+        }
+        my_vector newVec(std::move(other));
+        swap(newVec);
+        return *this;
+    }
+
+
+    template<class T, class Alloc>
     my_vector<T, Alloc>& my_vector<T, Alloc>::operator=(const my_vector<T, Alloc> &other){
         if(this == &other){
             return *this;
