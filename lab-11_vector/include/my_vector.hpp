@@ -24,7 +24,6 @@ public:
     my_vector(my_vector &&other) noexcept;
     my_vector& operator=(const my_vector &other);
     my_vector& operator=(my_vector &&other) noexcept;
-    my_vector(my_vector &&other);
     ~my_vector();
 
     std::size_t size() const noexcept;
@@ -42,7 +41,7 @@ public:
     void clear() noexcept;
     void swap(my_vector &other) noexcept;
 
-    friend std::ostream& operator<<(std::ostream& os, const my_vector& v);
+    friend std::ostream& operator<< <>(std::ostream& os, const my_vector& v);
 
 
 private:
