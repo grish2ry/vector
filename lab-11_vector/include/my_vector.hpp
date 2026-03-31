@@ -3,7 +3,6 @@
 #ifndef MY_VECTOR_H_
 #define MY_VECTOR_H_
 
-
 #include <cstddef>
 #include <memory>
 #include <ostream>
@@ -42,18 +41,13 @@ public:
     void swap(my_vector &other) noexcept;
 
     friend std::ostream& operator<< <>(std::ostream& os, const my_vector& v);
-
-
 private:
     std::size_t capacity_;
     std::size_t size_;
     T* array_;
     Alloc allocator;
 };
-
-
 }
 #include "my_vector_impl.hpp"
-
 
 #endif  // MY_VECTOR_H_

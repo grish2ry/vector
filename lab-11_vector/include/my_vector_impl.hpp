@@ -15,15 +15,14 @@ namespace containers {
         capacity_= 0;
         size_= 0;
         array_ = nullptr;
-        //array_ = reinterpret_cast<T*>(std::malloc(sizeof(T) * capacity_));
     }
 
     template<class T, class Alloc>
     my_vector<T, Alloc>::my_vector(std::size_t n){
         std::size_t pow = 1;
-
         while(n >  pow) pow <<=1;
         capacity_= pow;
+
         size_= n;
         //array = allocator.allocate(n)
         array_ = reinterpret_cast<T*>(std::malloc(sizeof(T) * capacity_));
@@ -49,10 +48,12 @@ namespace containers {
 
     template<class T, class Alloc>
     my_vector<T, Alloc>::my_vector(const my_vector<T, Alloc> &other){
-        std::size_t constructed = 0;
         capacity_= other.capacity_;
         size_= other.size_;
+
         array_ = reinterpret_cast<T*>(std::malloc(sizeof(T) * capacity_));
+        std::size_t constructed = 0;
+
         if (!array_) throw std::bad_alloc();
         try{
             for(std::size_t t = 0; t < size_; t++){
@@ -90,7 +91,6 @@ namespace containers {
         return *this;
     }
 
-
     template<class T, class Alloc>
     my_vector<T, Alloc>& my_vector<T, Alloc>::operator=(const my_vector<T, Alloc> &other){
         if(this == &other){
@@ -112,13 +112,13 @@ namespace containers {
     template<class T, class Alloc>
     void my_vector<T, Alloc>::reserve(std::size_t n){
         if(n > capacity_){
-            std::size_t constructed = 0;
             std::size_t pow = 1;
             while(n >  pow) pow <<=1;
             n = pow;
+
             T* newVec = reinterpret_cast<T*>(std::malloc(sizeof(T) * n));
             if (!newVec) throw std::bad_alloc();
-
+            std::size_t constructed = 0;
             try{
                 for (std::size_t i = 0; i < size_; i++) {
                     new (newVec + i) T(std::move(array_[i]));
@@ -139,7 +139,6 @@ namespace containers {
             std::free(array_);
             array_ = newVec;
             capacity_ = n;
-
         }
     }
 
@@ -207,7 +206,6 @@ namespace containers {
             }
         }
         size_ = n;
-            
     }
 
     template<class T, class Alloc>
@@ -220,15 +218,12 @@ namespace containers {
         return array_[index];
     }
 
-
     template<class T, class Alloc>
     void my_vector<T, Alloc>::swap(my_vector<T, Alloc> &other) noexcept{
         std::swap(array_, other.array_);
         std::swap(size_, other.size_);
         std::swap(capacity_, other.capacity_);
     }
-
-
 
     template<>
     class my_vector<bool>{
@@ -343,7 +338,4 @@ namespace containers {
         }
         return os;
     }
-
 }
-
-
