@@ -15,26 +15,26 @@ std::ostream& operator<<(std::ostream& os, const my_vector<T, Alloc>& v);
 template<class T, class Alloc  = std::allocator<T>>
 class my_vector {
 public:
-    my_vector();
+    my_vector() noexcept;
     my_vector(std::size_t n);
     my_vector(const my_vector &other);
     my_vector& operator=(const my_vector &other);
     ~my_vector();
 
-    std::size_t size() const;
-    std::size_t capacity() const;
-    bool empty() const;
+    std::size_t size() const noexcept;
+    std::size_t capacity() const noexcept;
+    bool empty() const noexcept;
 
     void resize(std::size_t n);
     void reserve(std::size_t n);
 
-    T& operator[](std::size_t index);
-    const T& operator[](std::size_t index) const;
+    T& operator[](std::size_t index) noexcept;
+    const T& operator[](std::size_t index) const noexcept;
 
     void push_back(T t);
-    void pop_back();
-    void clear();
-    void swap(my_vector &other);
+    void pop_back() noexcept;
+    void clear() noexcept;
+    void swap(my_vector &other) noexcept;
 
     friend std::ostream& operator<< <>(std::ostream& os, const my_vector& v);
 
@@ -43,6 +43,7 @@ private:
     std::size_t capacity_;
     std::size_t size_;
     T* array_;
+    Alloc allocator;
 };
 
 
