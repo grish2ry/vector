@@ -8,13 +8,13 @@
 #include <ostream>
 
 namespace containers {
-template<class T, class Alloc>
+template<class T>
 class my_vector;
 
-template<class T, class Alloc>
-std::ostream& operator<<(std::ostream& os, const my_vector<T, Alloc>& v);
+template<class T>
+std::ostream& operator<<(std::ostream& os, const my_vector<T>& v);
 
-template<class T, class Alloc  = std::allocator<T>>
+template<class T>
 class my_vector {
 public:
     my_vector() noexcept;
@@ -35,7 +35,7 @@ public:
     T& operator[](std::size_t index) noexcept;
     const T& operator[](std::size_t index) const noexcept;
 
-    void push_back(T t);
+    void push_back(const T& t);
     void pop_back() noexcept;
     void clear() noexcept;
     void swap(my_vector &other) noexcept;
@@ -45,7 +45,6 @@ private:
     std::size_t capacity_;
     std::size_t size_;
     T* array_;
-    Alloc allocator;
 };
 }
 #include "my_vector_impl.hpp"

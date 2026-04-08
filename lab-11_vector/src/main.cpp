@@ -1,29 +1,10 @@
 #include <iostream>
 #include <cstring>
 #include <utility>
+#include<cassert>
 #include "my_vector.hpp"
 
-namespace defaultConstructibleObj{
-class Obj{
-    private:
-        static int id;
-        int lockal_id;
-    public:
-    Obj(){
-        id++;
-        lockal_id = id;
-    }
-    friend std::ostream& operator<<(std::ostream& os, const Obj& o){
-        os << o.lockal_id << " ";
-        return os;
-    }
-};
-
-int defaultConstructibleObj::Obj::id = 0;
-}
-
 namespace product {
-
 class Product {
 public:
     Product(const char* name, int quantity, double price) : quantity_(quantity), price_(price) {
@@ -55,13 +36,11 @@ public:
     ~Product() {
         delete[] name_;
     }
-
 private:
     char* name_;
     int quantity_;
     double price_;
 };
-
 }  // namespace product
 
 template <typename T, typename... Args>
@@ -69,51 +48,46 @@ void test_my_vector(Args&&... args) {
     containers::my_vector<T> v;
     (v.push_back(std::forward<Args>(args)), ...);
 
-    std::cout << "Vector: " << v << std::endl;
-    std::cout << "size = " << v.size() << ", capacity = " << v.capacity() << std::endl;
-
-    if (!v.empty()) {
-        std::cout << "First element: " << v[0] << std::endl;
-    }
     std::size_t newcap = (v.capacity() == 0 ? 1 : v.capacity() * 2);
     v.reserve(newcap);
-    std::cout << "Reserve: capacity = " << v.capacity() << std::endl;
+    assert(v.capacity() == newcap);
     
     containers::my_vector<T> newv;
     newv = v;
     if(newv.size() > 0)
         newv.pop_back();
-    std::cout << "Copy + pop_back: " << newv << std::endl;
-    std::cout << "Orig: " << v << std::endl;
-    if (!v.empty()) {
-        v.pop_back();
-        std::cout << "Pop_back: " << v << std::endl;
-    }
+    assert(v.size() == newv.size() + 1);
+
+    std::size_t old_cap = v.capacity();
     v.clear();
-    std::cout << "Empty(clear) = " << v.empty() << ", size = " << v.size() << std::endl;
-    std::cout << std::endl;
+    assert(v.empty());
+    assert(v.capacity() == old_cap);
+
+    containers::my_vector copy_constr(newv);
+    copy_constr.pop_back();
+    assert(copy_constr.size() == newv.size()-1);
 }
 
 template <typename T>
 void test_my_vector_default_constructible(std::size_t n) {
     containers::my_vector<T> v(n);
-    std::cout << "n = " << n << ": " << v << std::endl;
-    std::cout << "size = " << v.size() << ", capacity = " << v.capacity() << std::endl;
+    assert(v.size() == n);
 
-    std::size_t newsz = n + 3;
-    v.resize(newsz);
-    std::cout << "Resize: " << v << std::endl;
-    std::cout << "size = " << v.size() << ", capacity = " << v.capacity() << std::endl;
+    std::size_t sz = n + 3;
+    v.resize(sz);
+    assert(v.size() == sz);
 
-    std::size_t newsz2 = (n > 0 ? n - 1 : 0);
+    std::size_t newsz2 = n;
     v.resize(newsz2);
-    std::cout << "Resize: " << v << std::endl;
-    std::cout << "size = " << v.size() << ", capacity = " << v.capacity() << std::endl;
+    assert(v.size() == newsz2);
 
     v.pop_back();
-    std::cout << "Pop_back: " << v << std::endl;
-    std::cout << "size = " << v.size() << ", capacity = " << v.capacity() << std::endl;
-    std::cout << std::endl;
+    assert(v.size() == newsz2-1);
+
+    T obj{};
+    std::size_t oldsz = v.size();
+    v.push_back(obj);
+    assert(oldsz + 1  == v.size());
 }
 
 int main() {
@@ -121,7 +95,5 @@ int main() {
     test_my_vector<product::Product>(product::Product("asdf", 4, 12.0), product::Product("qwe", -1, 7.5));
 
     test_my_vector_default_constructible<int>(5);
-    test_my_vector_default_constructible<defaultConstructibleObj::Obj>(10);
     return 0;
 }
-

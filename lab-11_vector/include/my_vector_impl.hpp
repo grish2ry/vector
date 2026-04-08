@@ -8,17 +8,16 @@
 
 #include "my_vector.hpp"
 
-
 namespace containers {
-    template<class T, class Alloc>
-    my_vector<T, Alloc>::my_vector() noexcept{
+    template<class T>
+    my_vector<T>::my_vector() noexcept{
         capacity_= 0;
         size_= 0;
         array_ = nullptr;
     }
 
-    template<class T, class Alloc>
-    my_vector<T, Alloc>::my_vector(std::size_t n){
+    template<class T>
+    my_vector<T>::my_vector(std::size_t n){
         std::size_t pow = 1;
         while(n >  pow) pow <<=1;
         capacity_= pow;
@@ -46,8 +45,8 @@ namespace containers {
         }
     }
 
-    template<class T, class Alloc>
-    my_vector<T, Alloc>::my_vector(const my_vector<T, Alloc> &other){
+    template<class T>
+    my_vector<T>::my_vector(const my_vector<T> &other){
         capacity_= other.capacity_;
         size_= other.size_;
 
@@ -71,8 +70,8 @@ namespace containers {
         }
     }
 
-    template<class T, class Alloc>
-    my_vector<T, Alloc>::my_vector(my_vector<T, Alloc> &&other) noexcept{
+    template<class T>
+    my_vector<T>::my_vector(my_vector<T> &&other) noexcept{
         array_ = other.array_;
         size_ = other.size_;
         capacity_ = other.capacity_;
@@ -81,8 +80,8 @@ namespace containers {
         other.capacity_ = 0;
     }
 
-    template<class T, class Alloc>
-    my_vector<T, Alloc>& my_vector<T, Alloc>::operator=(my_vector<T, Alloc> &&other) noexcept{
+    template<class T>
+    my_vector<T>& my_vector<T>::operator=(my_vector<T> &&other) noexcept{
         if(this == &other){
             return *this;
         }
@@ -91,8 +90,8 @@ namespace containers {
         return *this;
     }
 
-    template<class T, class Alloc>
-    my_vector<T, Alloc>& my_vector<T, Alloc>::operator=(const my_vector<T, Alloc> &other){
+    template<class T>
+    my_vector<T>& my_vector<T>::operator=(const my_vector<T> &other){
         if(this == &other){
             return *this;
         }
@@ -101,16 +100,16 @@ namespace containers {
         return *this;
     }
 
-    template<class T, class Alloc>
-    my_vector<T, Alloc>::~my_vector(){
+    template<class T>
+    my_vector<T>::~my_vector(){
         for(std::size_t i = 0; i < size_; i++){
             array_[i].~T();
         }
         std::free(array_);
     }
 
-    template<class T, class Alloc>
-    void my_vector<T, Alloc>::reserve(std::size_t n){
+    template<class T>
+    void my_vector<T>::reserve(std::size_t n){
         if(n > capacity_){
             std::size_t pow = 1;
             while(n >  pow) pow <<=1;
@@ -142,8 +141,8 @@ namespace containers {
         }
     }
 
-    template<class T, class Alloc>
-    void my_vector<T, Alloc>::push_back(T t){
+    template<class T>
+    void my_vector<T>::push_back(const T& t){
         if(size_ == capacity_){
             reserve(capacity_ > 0 ? capacity_ * 2 : 1);
         }
@@ -151,37 +150,37 @@ namespace containers {
         size_++;
     }
 
-    template<class T, class Alloc>
-    void my_vector<T, Alloc>::pop_back() noexcept{
+    template<class T>
+    void my_vector<T>::pop_back() noexcept{
         array_[size_-1].~T();
         size_--;
     }
 
-    template<class T, class Alloc>
-    void my_vector<T, Alloc>::clear() noexcept{
+    template<class T>
+    void my_vector<T>::clear() noexcept{
         for(std::size_t i = 0; i < size_; i++){
             array_[i].~T();
         }
         size_ = 0;
     }
 
-    template<class T, class Alloc>
-    std::size_t my_vector<T, Alloc>::size() const noexcept{
+    template<class T>
+    std::size_t my_vector<T>::size() const noexcept{
         return size_;
     }
 
-    template<class T, class Alloc>
-    std::size_t my_vector<T, Alloc>::capacity() const noexcept{
+    template<class T>
+    std::size_t my_vector<T>::capacity() const noexcept{
         return capacity_;
     }
 
-    template<class T, class Alloc>
-    bool my_vector<T, Alloc>::empty() const noexcept{
+    template<class T>
+    bool my_vector<T>::empty() const noexcept{
         return size_ == 0;
     }
 
-    template<class T, class Alloc>
-    void my_vector<T, Alloc>::resize(std::size_t n){
+    template<class T>
+    void my_vector<T>::resize(std::size_t n){
         if(n > size_){
             std::size_t constructed = 0;
             reserve(n);
@@ -208,129 +207,25 @@ namespace containers {
         size_ = n;
     }
 
-    template<class T, class Alloc>
-    T& my_vector<T, Alloc>::operator[](std::size_t index) noexcept{
+    template<class T>
+    T& my_vector<T>::operator[](std::size_t index) noexcept{
         return array_[index];
     }
 
-    template<class T, class Alloc>
-    const T& my_vector<T, Alloc>::operator[](std::size_t index) const noexcept{
+    template<class T>
+    const T& my_vector<T>::operator[](std::size_t index) const noexcept{
         return array_[index];
     }
 
-    template<class T, class Alloc>
-    void my_vector<T, Alloc>::swap(my_vector<T, Alloc> &other) noexcept{
+    template<class T>
+    void my_vector<T>::swap(my_vector<T> &other) noexcept{
         std::swap(array_, other.array_);
         std::swap(size_, other.size_);
         std::swap(capacity_, other.capacity_);
     }
 
-    template<>
-    class my_vector<bool>{
-        private:
-            size_t size_;
-            size_t capacity_;
-            char* array_;
-        public:
-            my_vector() noexcept{
-                size_ = 0;
-                capacity_ = 0;
-                array_ = nullptr;
-            }
-            my_vector(std::size_t n){
-                size_ = (n + 7) / 8;
-                capacity_ = size_ + size_ % 8;
-                array_ = new char[capacity_/8];
-            }
-            my_vector(my_vector &other){
-                size_ = other.size_;
-                capacity_ = other.capacity_;
-                array_ = new char[capacity_];
-
-                for(size_t i = 0; i < (size_  + 7)/ 8; i++){
-                    array_[i] = other.array_[i];
-                }
-            }
-
-            my_vector& operator=(my_vector &other){
-                if(this == &other){
-                    return *this;
-                }
-                my_vector newVec(other);
-                swap(newVec);
-                return *this;
-            }
-
-            void reserve(std::size_t n){
-                if(n > capacity_){
-                    char* newVec = new char[(n + 7) / 8];
-                    for(size_t i = 0; i < (size_  + 7)/ 8; i ++){
-                        newVec[i] = array_[i];
-                    }
-                    delete[] array_;
-                    array_ = newVec;
-                    capacity_ = n;
-                }
-            }
-
-            std::size_t size() const noexcept{
-                return size_;
-            }
-
-            std::size_t capacity() const noexcept{
-                return capacity_;
-            }
-
-            void push_back(bool t){
-                if(size_ == capacity_){
-                    reserve(capacity_ == 0? 1 :  capacity_* 2);
-                }
-                if(t)
-                    array_[size_ / 8] |= (t << (size_ % 8));
-                else
-                    array_[size_ / 8] &= ~(t << (size_ % 8));
-                size_++;
-            }
-
-            void pop_back() noexcept{
-                size_--;
-            }
-
-            void clear() noexcept{
-                size_ = 0;
-                capacity_ = 0;
-            }
-
-            bool operator[](std::size_t index) const noexcept{
-                return (array_[index / 8] & (1 << (index % 8))) != 0;
-            }
-
-            bool empty() const noexcept{
-                return size_ == 0;
-            }
-
-            void swap(my_vector &other) noexcept{
-                std::swap(array_, other.array_);
-                std::swap(size_, other.size_);
-                std::swap(capacity_, other.capacity_);
-            }
-
-            void resize(std::size_t n){
-                if(n > size_){
-                    reserve(n + n % 8);
-                    for(size_t i = size_; i < capacity_; i++){
-                        push_back(false);
-                    }
-                }
-                size_ = n;
-            }
-            ~my_vector(){
-                delete[] array_;
-            }
-    };
-
-    template<class T, class Alloc>
-    std::ostream& operator<<(std::ostream& os, const my_vector<T, Alloc>& v){
+    template<class T>
+    std::ostream& operator<<(std::ostream& os, const my_vector<T>& v){
         for(size_t i = 0; i < v.size(); i++){
             os << v[i];
             if(i != v.size() - 1)
